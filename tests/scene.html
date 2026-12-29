@@ -1,0 +1,11 @@
+<!DOCTYPE html><meta charset="utf-8"><style>body{margin:0;overflow:hidden}</style><canvas id="c"></canvas>
+<script type="module">
+import {buildMap} from '/web/js/game/maps.js'; import {paintMap,carveArt} from '/web/js/art/terrain.js'; import {Backdrop} from '/web/js/art/backdrop.js'; import {drawUnit} from '/web/js/art/rig.js';
+const q=new URLSearchParams(location.search), id=q.get('m')||'pier', cv=document.getElementById('c'), W=cv.width=innerWidth, H=cv.height=innerHeight, c=cv.getContext('2d');
+const t0=performance.now(); const m=buildMap(id), art=paintMap(m,1), bg=new Backdrop(m.def.theme); console.warn(id,'paint',(performance.now()-t0).toFixed(0)+'ms');
+if(q.get('boom')){ for(const x of [m.w*.3,m.w*.62]){const y=m.terrain.surface(x,0);m.terrain.carve(x,y,62);carveArt(art,x,y,62);} }
+const z=+(q.get('z')||Math.min(W/m.w,H/m.h)), cam={x:+(q.get('x')||m.w/2),y:+(q.get('y')||m.h*.55),z};
+bg.draw(c,W,H,cam,m,3); c.save(); c.translate(W/2,H/2); c.scale(z,z); c.translate(-cam.x,-cam.y); c.drawImage(art.soft,0,0,m.w,m.h); if(art.hard)c.drawImage(art.hard,0,0,m.w,m.h);
+const H6=['bao','mai','matuan','zong','qing','xia'],W8=['steamer','chili','sling','stick','lid','tea','durian','pin'];
+[...m.def.A.slice(0,2),...m.def.B.slice(0,2)].forEach((x,i)=>{const y=m.terrain.surface(x,0);c.save();c.translate(x,y);c.scale(i<2?1:-1,1);drawUnit(c,{id:H6[i],weapon:W8[i]},{t:1,aim:.7});c.restore();}); c.restore();
+</script>

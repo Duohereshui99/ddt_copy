@@ -1,0 +1,11 @@
+<!DOCTYPE html><meta charset="utf-8"><style>html,body{margin:0;height:100%;overflow:hidden;background:#000}canvas{width:100%;height:100%;display:block}</style><canvas id="c"></canvas>
+<script type="module">
+import {Battle} from '/web/js/game/battle.js'; import {AIDriver} from '/web/js/game/ai.js'; import {BattleView} from '/web/js/game/view.js'; import {DEFAULT_LOADOUT,HERO_WEAPONS,HEROES} from '/web/js/game/data.js';
+const q=new URLSearchParams(location.search), H=Object.keys(HEROES), seed=+(q.get('seed')||5), n=+(q.get('n')||2);
+const mk=(team,i)=>({kind:'hero',id:H[(seed+i+team*2)%6],team,weapon:(q.get('w')||'').split(',')[team*n+i]||HERO_WEAPONS[(seed*3+i*3+team)%8],hat:['none','chef','bunny','tiger','lion','shades'][(seed+i+team*n)%6],ai:4,items:DEFAULT_LOADOUT,ctrl:'ai',heat:+(q.get('heat')||0)});
+const us=[]; for(let t=0;t<2;t++)for(let i=0;i<n;i++)us.push(mk(t,i)); if(q.get('boss'))us.splice(n,n,{kind:'foe',id:q.get('boss'),team:1,ai:4,lv:2});
+const b=new Battle({map:q.get('m')||'pier',seed,windMax:3.5,turnTime:25,units:us}); const ai=new AIDriver(b,3), v=new BattleView(document.getElementById('c'),b,{settings:{}}); window.v=v;window.b=b;
+let sim=+(q.get('ff')||0); window.log={}; const oe=v.o; v.o.onEvent=(e)=>{log[e.t]=(log[e.t]||0)+1;};
+for(let i=0;i<sim*60;i++){v.frame(1/60,ai);} // 快进
+let last=performance.now(),fr=0,tt=0; window.stat={}; if(!q.get('hold'))requestAnimationFrame(function L(t){const dt=(t-last)/1000;last=t;const a=performance.now();v.frame(Math.min(dt,.05),ai);tt+=performance.now()-a;fr++;stat.ms=tt/fr;stat.n=fr;requestAnimationFrame(L);});
+</script>

@@ -1,0 +1,21 @@
+// 六套主题的配色。地形是千层糕：layers 为夹层色，top 为淋面。
+export const THEMES = {
+  dawn: { name: '晨雾', sky: ['#7fc9c8', '#c4e4cf', '#ffe9c4', '#ffcf9e'], sun: { x: .74, y: .3, r: 74, c: '#fff6da', halo: '#ffe2a6' },
+    far: ['#b9d8cf', '#d5e6d2'], mid: ['#8fbfae', '#b7d6bf'], near: ['#6aa08f', '#93bfa6'], cloud: '#fff8ea', cloudD: '#f5d9b8',
+    layers: ['#fff0c9', '#f6c983', '#fff0c9', '#e8a765'], fleck: ['#c97f3e', '#fff8e0'], deep: 'rgba(120,58,30,.42)', top: ['#a9d86e', '#7dba4e', '#4f8f3a'], topL: '#d9f3a0', drip: 1, sea: ['#c98a4a', '#a86a34'], seaL: '#ffe0a8', fx: 'steam' },
+  tea: { name: '茶山', sky: ['#6fbfdd', '#a9dde4', '#e4f5dc', '#f5f7cf'], sun: { x: .22, y: .24, r: 56, c: '#fffbe6', halo: '#f7f3b8' },
+    far: ['#a7d3c4', '#c9e6cd'], mid: ['#7fbd8b', '#a8d59a'], near: ['#5a9e68', '#82bf7a'], cloud: '#ffffff', cloudD: '#cfe9ea',
+    layers: ['#e3f0b8', '#8fc06a', '#f4f8d8', '#6ba653'], fleck: ['#3f7a3c', '#f7fbdc'], deep: 'rgba(28,72,44,.45)', top: ['#86c94f', '#5aa53c', '#35762f'], topL: '#c9f08a', drip: .8, sea: ['#8fbf6a', '#5f9a4c'], seaL: '#e6f7b0', fx: 'leaf' },
+  snow: { name: '糖霜', sky: ['#8ea6e0', '#c3c9f0', '#f3dcec', '#ffe9e2'], sun: { x: .5, y: .3, r: 60, c: '#fffdf8', halo: '#ffe6ee' },
+    far: ['#c2c6e8', '#dcd6f0'], mid: ['#a5a8da', '#c8c2ea'], near: ['#8688c4', '#aca6dc'], cloud: '#ffffff', cloudD: '#dcd4f0',
+    layers: ['#d9c2ee', '#a98bd0', '#f1e4fa', '#8f6fbd'], fleck: ['#6d4f9c', '#fff'], deep: 'rgba(52,34,92,.45)', top: ['#ffffff', '#eaf0ff', '#b9c6ec'], topL: '#ffffff', drip: 1.25, sea: ['#b7a0dc', '#8a72bd'], seaL: '#f0e4ff', fx: 'snow' },
+  chili: { name: '红油', sky: ['#4a1a34', '#a03a34', '#f0803c', '#ffc65c'], sun: { x: .5, y: .5, r: 92, c: '#fff0b0', halo: '#ffb04a' },
+    far: ['#a34a3e', '#cf6a44'], mid: ['#7c2f36', '#a8443a'], near: ['#561f2e', '#7a2c32'], cloud: '#ffb27a', cloudD: '#d9643f',
+    layers: ['#7a4430', '#4c2620', '#8f5638', '#5c2e24'], fleck: ['#ffb35c', '#2a1210'], deep: 'rgba(24,6,10,.5)', top: ['#ff6a3c', '#e0382a', '#9c1f20'], topL: '#ffb48a', drip: 1.35, sea: ['#e8402a', '#a81f1e'], seaL: '#ffb04a', fx: 'ember' },
+  night: { name: '夜市', sky: ['#141b46', '#2b2c6b', '#5a3f86', '#a8588a'], sun: { x: .76, y: .2, r: 50, c: '#fff6d8', halo: '#8f7fd0', moon: 1 },
+    far: ['#3b3a78', '#4c4488'], mid: ['#2c2a60', '#3b3470'], near: ['#201e48', '#2d2858'], cloud: '#6a5a9c', cloudD: '#43407e',
+    layers: ['#a8566a', '#7a3850', '#c97a80', '#642c46'], fleck: ['#ffd98a', '#4a1f36'], deep: 'rgba(20,8,34,.5)', top: ['#f0b04e', '#cf8030', '#8f4c22'], topL: '#ffe08f', drip: 1.1, sea: ['#3a3f86', '#23265c'], seaL: '#ffcf7a', fx: 'lantern', stars: 1 },
+  ice: { name: '冷冻', sky: ['#0f2c4a', '#1f5578', '#4f9dbd', '#a5dbe6'], sun: { x: .5, y: .18, r: 40, c: '#e9fbff', halo: '#8fdcf2' },
+    far: ['#4b86a4', '#6ba5bf'], mid: ['#356a8a', '#4f8aa8'], near: ['#24506f', '#38708f'], cloud: '#d5f2fa', cloudD: '#8cc4d8',
+    layers: ['#bfe9f5', '#7cc4e0', '#e2f8fd', '#5aa9cd'], fleck: ['#2f7ba4', '#fff'], deep: 'rgba(12,44,78,.45)', top: ['#ffffff', '#dff4fb', '#9fd2e6'], topL: '#fff', drip: 1.1, sea: ['#7cc4e0', '#3f8fb5'], seaL: '#eafcff', fx: 'snow' },
+};

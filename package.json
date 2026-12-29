@@ -1,0 +1,12 @@
+{
+  "name": "kailong",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "开笼大吉：早茶点心主题的回合制弹道对战网页游戏",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server/server.mjs",
+    "test": "node tests/all.mjs"
+  }
+}

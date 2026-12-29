@@ -1,0 +1,3 @@
+// 画面耗时：逐场景跑 AI 对战，统计每帧 JS 用时
+import { createRequire } from 'node:module'; const require = createRequire(import.meta.url); const { chromium } = require('playwright'); const b = await chromium.launch();
+for (const [w, h, m] of [[1280, 720, 'market'], [1280, 720, 'volcano'], [390, 844, 'cloudtea']]) { const p = await b.newPage({ viewport: { width: w, height: h } }); await p.goto(`http://127.0.0.1:8123/tests/battle.html?m=${m}&seed=4`); await p.waitForTimeout(7000); console.log(m, w + 'x' + h, JSON.stringify(await p.evaluate(() => stat)), '帧率≈', (await p.evaluate(() => stat.n / 7)).toFixed(0)); await p.close(); } await b.close();

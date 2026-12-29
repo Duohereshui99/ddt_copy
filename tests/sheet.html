@@ -1,0 +1,17 @@
+<!DOCTYPE html><meta charset="utf-8"><style>body{margin:0;background:#bfe0dc}</style><canvas id="c"></canvas>
+<script type="module">
+import {drawUnit,drawPortrait,drawProj,drawWeapon} from '/web/js/art/rig.js';
+import {HERO_ART} from '/web/js/art/heroes.js'; import {FOE_ART,BOSS_ART} from '/web/js/art/foes.js'; import {WEAPON_ART,PROJ_ART} from '/web/js/art/weapons.js'; import {HATS} from '/web/js/art/hats.js';
+const cv=document.getElementById('c'); cv.width=1500; cv.height=1500; const c=cv.getContext('2d'); c.fillStyle='#bfe0dc'; c.fillRect(0,0,1500,1500);
+const W=Object.keys(WEAPON_ART), H=Object.keys(HERO_ART), F=Object.keys(FOE_ART), hats=Object.keys(HATS);
+const at=(x,y,s,f)=>{c.save();c.translate(x,y);c.scale(s,s);f();c.restore()};
+H.forEach((id,i)=>at(125+i*248,250,2.5,()=>drawUnit(c,{id,weapon:W[i]},{t:.3,aim:.5})));
+H.forEach((id,i)=>at(100+i*180,420,1.5,()=>drawUnit(c,{id,weapon:W[(i+3)%8],hat:hats[i+1]},{t:.3,aim:i*.22,mood:['aim','strain','fire','hurt','happy','sad'][i],charge:i==1?.8:0,walk:i==2?1:0})));
+F.forEach((id,i)=>at(110+i*250,640,2.4,()=>drawUnit(c,{id,weapon:W[(i+2)%8]},{t:.3,aim:.4})));
+hats.slice(1).forEach((h,i)=>at(1200+(i%3)*100,300+Math.floor(i/3)*110,1.05,()=>{c.translate(-30,-50);drawPortrait(c,{id:H[i%6],hat:h},90)}));
+Object.keys(BOSS_ART).forEach((id,i)=>at(180+i*340,960,1.25,()=>drawUnit(c,{id},{t:.8,charge:i==2?.0:0})));
+at(1240,960,1.25,()=>drawUnit(c,{id:'freezer'},{t:.8,charge:.8}));
+W.forEach((id,i)=>at(90+i*175,1080,2,()=>drawWeapon(c,id)));
+Object.keys(PROJ_ART).forEach((id,i)=>drawProj(c,id,70+(i%12)*118,1230+Math.floor(i/12)*110,0,2.1));
+document.title='ready';
+</script>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>开笼大吉</title>
+<meta name="claude:search" content="开笼大吉是一款早茶点心主题的回合制弹道对战小游戏：调角度、看风向、按住蓄力开炮，把对手轰下千层糕浮岛。支持单人闯关、电脑对战、同屏双人和联机房间，键盘鼠标与触屏都能玩。An original turn-based artillery game with dim sum heroes, wind, destructible terrain, items and ultimates.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7cc7c3">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/hud.css">
+<link rel="stylesheet" href="css/screens.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="stage" aria-label="对战画面"></canvas>
+  <div id="hud" hidden></div>
+  <main id="screen"></main>
+  <div id="modal" hidden></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <div id="boot"><p>正在上汽……</p></div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
